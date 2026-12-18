@@ -5,7 +5,7 @@ import Introduce from './Introduce';
 import styles from './card.module.css';
 
 export const metadata: Metadata = {
-  title: 'Tanish Nahata — Contact card',
+  title: 'Tanish Nahata · Contact card',
   description: 'Save my contact, say hi on WhatsApp or email, or find me on LinkedIn and GitHub.',
   robots: { index: false },
 };
@@ -23,16 +23,13 @@ export default async function CardPage({ searchParams }: CardPageProps) {
       <div className={styles.column}>
         <section className={styles.card} aria-label="Business card">
           <div className={styles.cardTop}>
-            <span className={styles.wordmark}>tanishnahata.com</span>
+            <span className={styles.monogram} aria-hidden="true">
+              TN
+            </span>
             {placeLabel && <span className={styles.eventTag}>{placeLabel}</span>}
           </div>
-          <p className={styles.eyebrow}>{p.title}</p>
-          <h1 className={styles.name}>
-            {p.firstName}
-            <br />
-            {p.lastName}
-          </h1>
-          <p className={styles.focus}>{p.focus}</p>
+          <h1 className={styles.name}>{p.fullName}</h1>
+          <p className={styles.org}>{p.organization}</p>
           <div className={styles.cardFoot}>
             <span>{p.email}</span>
             <span>{p.phoneDisplay}</span>
@@ -60,13 +57,6 @@ export default async function CardPage({ searchParams }: CardPageProps) {
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           ))}
-          <a className={styles.linkRow} href={p.website}>
-            <span>
-              <strong>Portfolio</strong>
-              <small>Projects, writing and stack</small>
-            </span>
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
         </nav>
       </div>
     </main>

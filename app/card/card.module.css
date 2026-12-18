@@ -1,16 +1,39 @@
-/* Event business card. Uses the site tokens from app/globals.css. */
+/*
+ * Event business card. Deliberately independent of the portfolio theme:
+ * warm paper page, near-black card, system type. Only WhatsApp keeps its brand green.
+ */
 
 .page {
+  --ink: #141414;
+  --paper: #f2efe9;
+  --surface: #fbfaf7;
+  --muted: #6f6b64;
+  --faint: #a29d94;
+  --line: rgba(20, 20, 20, 0.1);
+  --card-text: #f2efe9;
+  --card-muted: #9c978e;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  padding: 28px 18px 48px;
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(0, 217, 255, 0.1), transparent 60%),
-    radial-gradient(80% 50% at 100% 100%, rgba(99, 102, 241, 0.12), transparent 60%),
-    var(--color-primary);
-  font-family: var(--font-body);
-  color: var(--color-text);
+  padding: 20px 16px 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* iOS rubber-band scrolling shows the body colour, which is the portfolio's navy. */
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: #f2efe9;
+}
+
+:global(html):has(.showPage),
+:global(body):has(.showPage) {
+  background: #111;
 }
 
 .column {
@@ -18,75 +41,66 @@
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .eyebrow {
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--color-accent);
   margin: 0;
-}
-
-.wordmark {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: var(--color-text-dim);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .eventTag {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 217, 255, 0.35);
-  color: var(--color-accent);
+  border: 1px solid currentColor;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
 }
 
 /* The card itself */
 .card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  padding: 22px 22px 20px;
-  background: linear-gradient(155deg, #141a3d 0%, #0b0f2b 55%, #070a1d 100%);
-  border: 1px solid rgba(0, 217, 255, 0.14);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-.card::after {
-  content: '';
-  position: absolute;
-  inset: -40% -30% auto auto;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 217, 255, 0.18), transparent 70%);
-  pointer-events: none;
+  border-radius: 22px;
+  padding: 20px 22px 18px;
+  background: var(--ink);
+  color: var(--card-text);
+  box-shadow: 0 24px 48px -28px rgba(20, 20, 20, 0.55);
 }
 
 .cardTop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 36px;
+  margin-bottom: 56px;
+}
+
+.monogram {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--card-muted);
 }
 
 .name {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 12vw, 3.2rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  margin: 10px 0 14px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2.1rem, 10vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--card-text);
 }
 
-.focus {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  margin: 0;
+.org {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--card-muted);
 }
 
 .cardFoot {
@@ -96,10 +110,10 @@
   gap: 6px 16px;
   margin-top: 28px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--color-text-dim);
+  color: var(--card-muted);
 }
 
 /* Buttons */
@@ -116,32 +130,31 @@
   min-height: 48px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--color-text);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.95rem;
   font-weight: 500;
-  font-size: 0.92rem;
   text-decoration: none;
-  transition: transform var(--transition-fast), background var(--transition-fast);
+  transition: transform 120ms ease-out, background 120ms ease-out;
 }
 
 .button:hover {
-  color: var(--color-text);
-  background: rgba(255, 255, 255, 0.05);
+  opacity: 1;
+  color: var(--ink);
+  background: #fff;
 }
 
 .button:active {
   transform: scale(0.98);
 }
 
-.primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-primary);
-}
-
+.primary,
 .primary:hover {
-  background: #4de4ff;
-  color: var(--color-primary);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card-text);
 }
 
 /* Panels */
@@ -149,20 +162,23 @@
   scroll-margin-top: 16px;
   border-radius: 20px;
   padding: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
 .panelTitle {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
   margin: 6px 0 4px;
+  font-family: var(--sans);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .panelText {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
   margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 /* Visitor fields */
@@ -178,30 +194,30 @@
   min-height: 46px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.25);
-  color: var(--color-text);
-  font: inherit;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
   /* 16px stops iOS Safari zooming the page on focus. */
   font-size: 16px;
 }
 
 .field::placeholder {
-  color: var(--color-text-dim);
+  color: var(--faint);
 }
 
 .field:focus {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 
-/* WhatsApp mock chat */
+/* WhatsApp-style preview of the message */
 .chat {
+  margin-bottom: 14px;
   border-radius: 16px;
   overflow: hidden;
-  background: #0b141a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 14px;
+  background: #efeae2;
+  border: 1px solid var(--line);
 }
 
 .chatHeader {
@@ -209,14 +225,15 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: #1f2c34;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
   font-size: 0.85rem;
 }
 
 .chatHeader small {
   display: block;
   font-size: 0.7rem;
-  color: #8696a0;
+  color: var(--muted);
 }
 
 .avatar {
@@ -225,54 +242,53 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
-  color: var(--color-primary);
-  font-weight: 700;
-  font-size: 0.75rem;
+  background: var(--ink);
+  color: var(--card-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .bubble {
-  white-space: pre-wrap;
-  margin: 14px 12px 14px auto;
   max-width: 88%;
+  margin: 14px 12px 14px auto;
   padding: 9px 11px 6px;
   border-radius: 12px 12px 2px 12px;
-  background: #005c4b;
-  font-size: 0.9rem;
+  background: #d9fdd3;
+  color: #111b21;
+  font-size: 0.92rem;
   line-height: 1.45;
+  white-space: pre-wrap;
 }
 
 .bubbleMeta {
   display: block;
+  margin-top: 4px;
   text-align: right;
   font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-top: 4px;
+  color: #667781;
 }
 
-.whatsapp {
+.whatsapp,
+.whatsapp:hover {
   width: 100%;
   background: #25d366;
   border-color: #25d366;
-  color: #062a14;
+  color: #08331a;
   font-weight: 600;
-}
-
-.whatsapp:hover {
-  background: #3ee07a;
-  color: #062a14;
 }
 
 .whatsapp[data-ready='false'] {
   background: transparent;
-  color: #25d366;
+  border-color: #1da851;
+  color: #157a3b;
 }
 
 .orLabel {
   margin: 16px 0 8px;
   text-align: center;
-  font-size: 0.75rem;
-  color: var(--color-text-dim);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .emailRow {
@@ -284,25 +300,25 @@
 .emailRow .button {
   min-height: 44px;
   padding: 0 8px;
-  background: transparent;
-  font: inherit;
-  font-size: 0.85rem;
+  background: #fff;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
 .emailRow .button[data-state='copied'] {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card-text);
 }
 
 /* Profile links */
 .links {
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .linkRow {
@@ -310,55 +326,65 @@
   justify-content: space-between;
   align-items: center;
   padding: 14px 18px;
-  color: var(--color-text);
+  color: var(--ink);
   text-decoration: none;
 }
 
 .linkRow + .linkRow {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--line);
 }
 
 .linkRow:hover {
-  color: var(--color-text);
-  background: rgba(0, 217, 255, 0.05);
+  opacity: 1;
+  color: var(--ink);
+  background: #fff;
 }
 
 .linkRow strong {
   display: block;
-  font-weight: 500;
   font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .linkRow small {
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--color-text-dim);
+  color: var(--muted);
 }
 
 .linkRow > svg {
   flex-shrink: 0;
-  color: var(--color-accent);
+  color: var(--faint);
 }
 
-/* QR show screen */
+/* QR show screen: dark, so the white code is the brightest thing in the room. */
 .showPage {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
+  background: #111;
+  color: var(--card-text);
   text-align: center;
 }
 
+.showPage .eyebrow {
+  color: var(--card-muted);
+}
+
+.showPage .org {
+  margin: 0;
+}
+
 .qrFrame {
-  margin: 18px 0 10px;
+  margin: 0 0 18px;
   padding: 18px;
   border-radius: 28px;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.25), 0 0 80px rgba(0, 217, 255, 0.18);
 }
 
 .qr {
-  width: min(68vw, 46vh, 340px);
+  width: min(70vw, 48vh, 340px);
   aspect-ratio: 1;
 }
 
@@ -369,13 +395,16 @@
 }
 
 .showName {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 2.8rem);
   margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--card-text);
 }
 
 .showHint {
   margin-top: 18px;
   font-size: 0.72rem;
-  color: var(--color-text-dim);
+  color: #6f6b64;
 }

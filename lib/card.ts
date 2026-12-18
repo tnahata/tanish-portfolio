@@ -9,17 +9,17 @@ export const CARD_PROFILE = {
   firstName: 'Tanish',
   lastName: 'Nahata',
   fullName: 'Tanish Nahata',
-  title: 'Software Engineer',
-  focus: 'AI Agents · Full-Stack Systems · Startups',
+  // Shown as an affiliation, not a job title.
+  organization: 'APT Electronics',
   email: 'tanishnahata2002@gmail.com',
   // E.164 without the plus, the format wa.me expects.
   whatsappDigits: '16084713774',
   phoneDisplay: '+1 (608) 471-3774',
-  website: 'https://tanishnahata.com',
   links: [
-    { label: 'LinkedIn', handle: 'linkedin.com/in/tanish-nahata', href: 'https://www.linkedin.com/in/tanish-nahata' },
-    { label: 'GitHub', handle: 'github.com/tnahata', href: 'https://github.com/tnahata' },
-    { label: 'X', handle: 'x.com/NahataTanish', href: 'https://x.com/NahataTanish' },
+    { label: 'LinkedIn', vcardType: 'LINKEDIN', handle: 'linkedin.com/in/tanish-nahata', href: 'https://www.linkedin.com/in/tanish-nahata' },
+    { label: 'GitHub', vcardType: 'GITHUB', handle: 'github.com/tnahata', href: 'https://github.com/tnahata' },
+    { label: 'X', vcardType: 'X', handle: 'x.com/NahataTanish', href: 'https://x.com/NahataTanish' },
+    { label: 'APT Electronics', vcardType: 'WORK', handle: 'aptindia.net', href: 'https://www.aptindia.net' },
   ],
 } as const;
 
@@ -157,11 +157,10 @@ export function buildVCard(place: MeetingPlace): string {
     'VERSION:3.0',
     `N:${escapeVCard(p.lastName)};${escapeVCard(p.firstName)};;;`,
     `FN:${escapeVCard(p.fullName)}`,
-    `TITLE:${escapeVCard(p.title)}`,
+    `ORG:${escapeVCard(p.organization)}`,
     `TEL;TYPE=CELL:+${p.whatsappDigits}`,
     `EMAIL;TYPE=INTERNET:${p.email}`,
-    `URL:${p.website}`,
-    ...p.links.map((link) => `URL;TYPE=${link.label.toUpperCase()}:${link.href}`),
+    ...p.links.map((link) => `URL;TYPE=${link.vcardType}:${link.href}`),
     `NOTE:${escapeVCard(note)}`,
     'END:VCARD',
   ];
