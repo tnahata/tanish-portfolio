@@ -11,7 +11,7 @@ export const CARD_PROFILE = {
   fullName: 'Tanish Nahata',
   // Shown as an affiliation, not a job title.
   organization: 'APT Electronics',
-  email: 'tanishnahata2002@gmail.com',
+  email: 'tanish@tanishnahata.com',
   // E.164 without the plus, the format wa.me expects.
   whatsappDigits: '16084713774',
   phoneDisplay: '+1 (608) 471-3774',
