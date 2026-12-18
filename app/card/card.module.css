@@ -1,0 +1,410 @@
+/*
+ * Event business card. Deliberately independent of the portfolio theme:
+ * warm paper page, near-black card, system type. Only WhatsApp keeps its brand green.
+ */
+
+.page {
+  --ink: #141414;
+  --paper: #f2efe9;
+  --surface: #fbfaf7;
+  --muted: #6f6b64;
+  --faint: #a29d94;
+  --line: rgba(20, 20, 20, 0.1);
+  --card-text: #f2efe9;
+  --card-muted: #9c978e;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* iOS rubber-band scrolling shows the body colour, which is the portfolio's navy. */
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: #f2efe9;
+}
+
+:global(html):has(.showPage),
+:global(body):has(.showPage) {
+  background: #111;
+}
+
+.column {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eventTag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* The card itself */
+.card {
+  border-radius: 22px;
+  padding: 20px 22px 18px;
+  background: var(--ink);
+  color: var(--card-text);
+  box-shadow: 0 24px 48px -28px rgba(20, 20, 20, 0.55);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 56px;
+}
+
+.monogram {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--card-muted);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2.1rem, 10vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--card-text);
+}
+
+.org {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--card-muted);
+}
+
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--card-muted);
+}
+
+/* Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+
+.button:hover {
+  opacity: 1;
+  color: var(--ink);
+  background: #fff;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.primary,
+.primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card-text);
+}
+
+/* Panels */
+.panel {
+  scroll-margin-top: 16px;
+  border-radius: 20px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.panelTitle {
+  margin: 6px 0 4px;
+  font-family: var(--sans);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.panelText {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Visitor fields */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+  /* 16px stops iOS Safari zooming the page on focus. */
+  font-size: 16px;
+}
+
+.field::placeholder {
+  color: var(--faint);
+}
+
+.field:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+/* WhatsApp-style preview of the message */
+.chat {
+  margin-bottom: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #efeae2;
+  border: 1px solid var(--line);
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.chatHeader small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.bubble {
+  max-width: 88%;
+  margin: 14px 12px 14px auto;
+  padding: 9px 11px 6px;
+  border-radius: 12px 12px 2px 12px;
+  background: #d9fdd3;
+  color: #111b21;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.bubbleMeta {
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+  font-size: 0.65rem;
+  color: #667781;
+}
+
+.whatsapp,
+.whatsapp:hover {
+  width: 100%;
+  background: #25d366;
+  border-color: #25d366;
+  color: #08331a;
+  font-weight: 600;
+}
+
+.whatsapp[data-ready='false'] {
+  background: transparent;
+  border-color: #1da851;
+  color: #157a3b;
+}
+
+.orLabel {
+  margin: 16px 0 8px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.emailRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.emailRow .button {
+  min-height: 44px;
+  padding: 0 8px;
+  background: #fff;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.emailRow .button[data-state='copied'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card-text);
+}
+
+/* Profile links */
+.links {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.linkRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.linkRow + .linkRow {
+  border-top: 1px solid var(--line);
+}
+
+.linkRow:hover {
+  opacity: 1;
+  color: var(--ink);
+  background: #fff;
+}
+
+.linkRow strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.linkRow small {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.linkRow > svg {
+  flex-shrink: 0;
+  color: var(--faint);
+}
+
+/* QR show screen: dark, so the white code is the brightest thing in the room. */
+.showPage {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #111;
+  color: var(--card-text);
+  text-align: center;
+}
+
+.showPage .eyebrow {
+  color: var(--card-muted);
+}
+
+.showPage .org {
+  margin: 0;
+}
+
+.qrFrame {
+  margin: 0 0 18px;
+  padding: 18px;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.qr {
+  width: min(70vw, 48vh, 340px);
+  aspect-ratio: 1;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.showName {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--card-text);
+}
+
+.showHint {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  color: #6f6b64;
+}
