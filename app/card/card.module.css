@@ -1,0 +1,344 @@
+/* Event business card. Uses the site tokens from app/globals.css. */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 28px 18px 48px;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(0, 217, 255, 0.1), transparent 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(99, 102, 241, 0.12), transparent 60%),
+    var(--color-primary);
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.column {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.wordmark {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-dim);
+}
+
+.eventTag {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  color: var(--color-accent);
+}
+
+/* The card itself */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 22px 22px 20px;
+  background: linear-gradient(155deg, #141a3d 0%, #0b0f2b 55%, #070a1d 100%);
+  border: 1px solid rgba(0, 217, 255, 0.14);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: -40% -30% auto auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 12vw, 3.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 10px 0 14px;
+}
+
+.focus {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+}
+
+/* Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.button:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.primary:hover {
+  background: #4de4ff;
+  color: var(--color-primary);
+}
+
+/* Panels */
+.panel {
+  border-radius: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 6px 0 4px;
+}
+
+.panelText {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin: 0 0 14px;
+}
+
+/* WhatsApp mock chat */
+.chat {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b141a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #1f2c34;
+  font-size: 0.85rem;
+}
+
+.chatHeader small {
+  display: block;
+  font-size: 0.7rem;
+  color: #8696a0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.bubble {
+  margin: 14px 12px 14px auto;
+  max-width: 88%;
+  padding: 9px 11px 6px;
+  border-radius: 12px 12px 2px 12px;
+  background: #005c4b;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.bubbleInput {
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font: inherit;
+  /* 16px stops iOS Safari zooming the page on focus. */
+  font-size: 16px;
+}
+
+.bubbleInput::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.bubbleInput:focus {
+  outline: 2px solid #25d366;
+  outline-offset: 1px;
+  border-style: solid;
+}
+
+.bubbleMeta {
+  display: block;
+  text-align: right;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+}
+
+.whatsapp {
+  width: 100%;
+  background: #25d366;
+  border-color: #25d366;
+  color: #062a14;
+  font-weight: 600;
+}
+
+.whatsapp:hover {
+  background: #3ee07a;
+  color: #062a14;
+}
+
+.whatsapp[data-ready='false'] {
+  background: transparent;
+  color: #25d366;
+}
+
+/* Profile links */
+.links {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.linkRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.linkRow + .linkRow {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.linkRow:hover {
+  color: var(--color-text);
+  background: rgba(0, 217, 255, 0.05);
+}
+
+.linkRow strong {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.linkRow small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+}
+
+.linkRow > span:last-child {
+  color: var(--color-accent);
+}
+
+/* QR show screen */
+.showPage {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.qrFrame {
+  margin: 18px 0 10px;
+  padding: 18px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.25), 0 0 80px rgba(0, 217, 255, 0.18);
+}
+
+.qr {
+  width: min(68vw, 46vh, 340px);
+  aspect-ratio: 1;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.showName {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  margin: 0;
+}
+
+.showHint {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+}
