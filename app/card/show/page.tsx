@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import QRCode from 'qrcode';
-import { CARD_PROFILE, cardUrl, EVENT_PARAM, sanitizeEvent } from '@/lib/card';
+import { CARD_PROFILE, cardUrl, meetingPlaceLabel, readMeetingPlace } from '@/lib/card';
 import styles from '../card.module.css';
 
 export const metadata: Metadata = {
@@ -22,10 +22,11 @@ async function requestOrigin(): Promise<string> {
   return `${proto}://${host}`;
 }
 
-/** Full-screen QR to hold up at an event; scanning opens /card tagged with the event. */
+/** Full-screen QR to hold up at an event; scanning opens /card carrying the event and city. */
 export default async function ShowPage({ searchParams }: ShowPageProps) {
-  const event = sanitizeEvent((await searchParams)[EVENT_PARAM]);
-  const target = cardUrl(await requestOrigin(), event);
+  const place = readMeetingPlace(await searchParams);
+  const placeLabel = meetingPlaceLabel(place);
+  const target = cardUrl(await requestOrigin(), place);
   const svg = await QRCode.toString(target, { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#0a0e27', light: '#ffffff' } });
 
   return (
@@ -37,7 +38,7 @@ export default async function ShowPage({ searchParams }: ShowPageProps) {
       <p className={styles.eyebrow}>Scan to connect</p>
       <h1 className={styles.showName}>{CARD_PROFILE.fullName}</h1>
       <p className={styles.focus}>{CARD_PROFILE.title}</p>
-      {event && <span className={styles.eventTag}>{event}</span>}
+      {placeLabel && <span className={styles.eventTag}>{placeLabel}</span>}
       <p className={styles.showHint}>Save contact · WhatsApp · LinkedIn · GitHub · Email</p>
     </main>
   );

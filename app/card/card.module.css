@@ -146,6 +146,7 @@
 
 /* Panels */
 .panel {
+  scroll-margin-top: 16px;
   border-radius: 20px;
   padding: 18px;
   background: rgba(255, 255, 255, 0.03);
@@ -162,6 +163,36 @@
   font-size: 0.82rem;
   color: var(--color-text-muted);
   margin: 0 0 14px;
+}
+
+/* Visitor fields */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--color-text);
+  font: inherit;
+  /* 16px stops iOS Safari zooming the page on focus. */
+  font-size: 16px;
+}
+
+.field::placeholder {
+  color: var(--color-text-dim);
+}
+
+.field:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
 }
 
 /* WhatsApp mock chat */
@@ -201,6 +232,7 @@
 }
 
 .bubble {
+  white-space: pre-wrap;
   margin: 14px 12px 14px auto;
   max-width: 88%;
   padding: 9px 11px 6px;
@@ -208,29 +240,6 @@
   background: #005c4b;
   font-size: 0.9rem;
   line-height: 1.45;
-}
-
-.bubbleInput {
-  width: 100%;
-  margin-top: 4px;
-  padding: 6px 8px;
-  border-radius: 8px;
-  border: 1px dashed rgba(255, 255, 255, 0.45);
-  background: rgba(0, 0, 0, 0.18);
-  color: #fff;
-  font: inherit;
-  /* 16px stops iOS Safari zooming the page on focus. */
-  font-size: 16px;
-}
-
-.bubbleInput::placeholder {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.bubbleInput:focus {
-  outline: 2px solid #25d366;
-  outline-offset: 1px;
-  border-style: solid;
 }
 
 .bubbleMeta {
@@ -257,6 +266,33 @@
 .whatsapp[data-ready='false'] {
   background: transparent;
   color: #25d366;
+}
+
+.orLabel {
+  margin: 16px 0 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+}
+
+.emailRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.emailRow .button {
+  min-height: 44px;
+  padding: 0 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.emailRow .button[data-state='copied'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 /* Profile links */
@@ -299,7 +335,8 @@
   color: var(--color-text-dim);
 }
 
-.linkRow > span:last-child {
+.linkRow > svg {
+  flex-shrink: 0;
   color: var(--color-accent);
 }
 
