@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
-import { CARD_PROFILE, CARD_VCARD_PATH, meetingPlaceLabel, meetingPlaceQuery, readMeetingPlace } from '@/lib/card';
+import { CARD_PROFILE, CARD_VCARD_PATH, meetingPlaceQuery, readMeetingPlace } from '@/lib/card';
 import Introduce from './Introduce';
 import styles from './card.module.css';
 
@@ -15,18 +15,17 @@ type CardPageProps = { searchParams: Promise<Record<string, string | string[] | 
 /** The page a scanned QR code opens: who I am and every way to stay in touch. */
 export default async function CardPage({ searchParams }: CardPageProps) {
   const place = readMeetingPlace(await searchParams);
-  const placeLabel = meetingPlaceLabel(place);
   const p = CARD_PROFILE;
 
   return (
     <main className={styles.page}>
       <div className={styles.column}>
         <section className={styles.card} aria-label="Business card">
+          {/* The event stays out of sight here; it only shapes the introduction and the saved note. */}
           <div className={styles.cardTop}>
             <span className={styles.monogram} aria-hidden="true">
               TN
             </span>
-            {placeLabel && <span className={styles.eventTag}>{placeLabel}</span>}
           </div>
           <h1 className={styles.name}>{p.fullName}</h1>
           <p className={styles.org}>{p.organization}</p>
