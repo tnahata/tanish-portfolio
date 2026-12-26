@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import { isCardPath } from '@/lib/card';
 
 const LINKS = [
   { label: 'Home', href: '/' },
@@ -22,6 +23,9 @@ export default function Nav() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // The event card is a standalone page meant to be opened from a QR code.
+  if (isCardPath(pathname)) return null;
 
   return (
     <nav
