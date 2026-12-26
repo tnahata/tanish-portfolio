@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { isCardPath } from '@/lib/card';
 
 const NAV = [
   { label: 'About', href: '/#about' },
@@ -12,6 +14,9 @@ const NAV = [
 ];
 
 export default function FooterBar({ year }: { year: number }) {
+  const pathname = usePathname();
+  if (isCardPath(pathname)) return null;
+
   return (
     <div
       style={{
